@@ -1,0 +1,7 @@
+*.dll
+*.zip
+*.obj
+*.lib
+*.exp
+*.log
+ultrawide_patch_debug.txt
