@@ -22,6 +22,16 @@ Implemented as a clean, standalone `version.dll` proxy written from scratch in C
    ```
 3. Launch the game normally through Steam.
 
+### Linux / Steam Deck (Proton)
+
+Wine uses its own built-in `version.dll` by default, so the patch is ignored unless you tell Wine to prefer the native one. In Steam, right-click the game → **Properties** → **General** → **Launch Options** and set:
+
+```text
+WINEDLLOVERRIDES="version=n,b" %command%
+```
+
+If `ultrawide_patch.log` doesn't appear in `Binaries/Win64/` after launching, the DLL isn't being loaded. Double-check this launch option.
+
 ## Uninstallation
 
 Delete `version.dll` (and optionally `ultrawide_patch.log`) from the `Binaries\Win64\` folder. No game files are ever altered.
