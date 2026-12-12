@@ -647,7 +647,21 @@ static void FixWidgetTreeRecursive(void* widget, const char* rootTag, bool inFul
 
             bool ovPatched = false;
             const char* ovAction = "keep";
-            if (IsObjectA(child, "Image")) {
+            if (strcmp(cClass, "WB_Common_Frame_C") == 0 && (hAlign != 0 || vAlign != 0)) {
+                // The shared picture-frame widget nested in an Overlay (e.g. WB_DifficultySelect_C::
+                // PanelOverlay) is left/top-aligned, so it sizes to its 1920x1080 desired size on the
+                // left of the screen. Fill the slot so it spans the viewport like on the title screen.
+                const uint8_t fill = 0; // HAlign_Fill / VAlign_Fill
+                if (g_setOverlayHAlign && hAlign != 0) {
+                    g_setOverlayHAlign(slot, &fill);
+                    ovPatched = true;
+                }
+                if (g_setOverlayVAlign && vAlign != 0) {
+                    g_setOverlayVAlign(slot, &fill);
+                    ovPatched = true;
+                }
+                ovAction = "FRAME WIDGET->FILL";
+            } else if (IsObjectA(child, "Image")) {
                 auto* im = reinterpret_cast<uint8_t*>(child);
                 float imgW = *reinterpret_cast<float*>(im + 0x1a0);
                 float imgH = *reinterpret_cast<float*>(im + 0x1a4);
